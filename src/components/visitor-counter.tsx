@@ -199,7 +199,7 @@ export function VisitorCounter() {
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-status-available" />
       </span>
 
-      <span>You&apos;re the</span>
+      <span>You&apos;re the </span>
 
       {shownNumber === null ? (
         <span className="inline-block h-4 w-8 animate-pulse rounded bg-surface-muted align-middle" />
@@ -218,7 +218,7 @@ export function VisitorCounter() {
         </span>
       )}
 
-      <span>visitor</span>
+      <span> visitor</span>
     </div>
   );
 }

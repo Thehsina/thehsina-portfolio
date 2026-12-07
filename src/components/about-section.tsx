@@ -53,7 +53,7 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
                 id="about-heading"
                 className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
               >
-                Building clean, responsive
+                Building clean, responsive{" "}
                 <span className="block text-accent">web applications.</span>
               </h2>
 

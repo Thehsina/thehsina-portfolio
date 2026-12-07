@@ -29,7 +29,7 @@ export function DubaiClock() {
 
   return (
     <span className="font-mono text-xs tabular-nums text-ink-muted">
-      Dubai &middot; {time ?? "--:--:--"} GST
+      Dubai &middot; {time ? `${time} GST` : "GST"}
     </span>
   );
 }

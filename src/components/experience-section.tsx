@@ -109,8 +109,7 @@ export function ExperienceSection() {
             </div>
 
             <span className="rounded-full border border-border-default bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink-secondary">
-              Feb 2021 &ndash; Jan 2025 &middot; Independent builds
-              2025&ndash;Present
+              February 2021 &ndash; January 2025 &middot; 3+ Years Experience
             </span>
           </div>
         </Reveal>
@@ -195,6 +194,41 @@ export function ExperienceSection() {
             );
           })}
         </ol>
+
+        {/* Career Break & Independent Product Builds (Jan 2025 - Present) */}
+        <Reveal delayMs={210}>
+          <div className="mt-8 grid grid-cols-1 gap-3 rounded-xl border border-border-default bg-surface p-5 sm:grid-cols-12 sm:gap-8 sm:p-6">
+            <div className="sm:col-span-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mono text-xs font-medium text-ink sm:text-sm">
+                  <time>January 2025 &ndash; Present</time>
+                </p>
+                <span className="rounded-full border border-border-accent bg-accent-subtle px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
+                  Current
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs font-medium text-ink-secondary sm:text-sm">
+                Dubai, UAE
+              </p>
+            </div>
+
+            <div className="sm:col-span-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink sm:text-xl">
+                  Career Break &amp; Independent Projects
+                </h3>
+              </div>
+              <p className="mt-2.5 text-[15px] leading-relaxed text-ink/85 sm:text-base">
+                Focused on family and parenting while continuing to pursue
+                frontend development through designing and building
+                full-featured personal projects, including{" "}
+                <strong className="font-semibold text-ink">Minddo</strong>,{" "}
+                <strong className="font-semibold text-ink">Sellory</strong>, and{" "}
+                <strong className="font-semibold text-ink">StoryNest</strong>.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

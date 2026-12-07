@@ -92,6 +92,7 @@ export interface Project {
   techStack: readonly string[];
   skillAliases: readonly string[];
   liveUrl?: string;
+  demoNote?: string;
   githubUrl: string;
   homeImagePath?: string;
   screenshots: readonly ProjectScreenshot[];
@@ -244,7 +245,8 @@ export const PROJECTS: readonly Project[] = [
       "Component Architecture",
     ],
     liveUrl: "https://minddo-tau.vercel.app/login",
-    githubUrl: "https://github.com/Thehsina/Mindo",
+    demoNote: "No account needed — click Demo Mode on the login page.",
+    githubUrl: "https://github.com/Thehsina/Minddo",
     homeImagePath: "/projects/minddo/cover.png",
     screenshots: [
       {

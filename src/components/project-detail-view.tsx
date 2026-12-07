@@ -234,33 +234,41 @@ export function ProjectDetailView({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
-              {project.liveUrl ? (
+            <div className="flex flex-col gap-2 lg:col-span-4 lg:items-end">
+              <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+                {project.liveUrl ? (
+                  <Link
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title} Live Website (opens in a new tab)`}
+                    className="btn-sheen inline-flex h-10 items-center gap-2 rounded-lg bg-btn-primary px-5 text-sm font-semibold text-btn-primary-fg transition-colors hover:bg-btn-primary-hover"
+                  >
+                    <span>Visit Website</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : null}
+
                 <Link
-                  href={project.liveUrl}
+                  href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Visit ${project.title} Live Website (opens in a new tab)`}
-                  className="btn-sheen inline-flex h-10 items-center gap-2 rounded-lg bg-btn-primary px-5 text-sm font-semibold text-btn-primary-fg transition-colors hover:bg-btn-primary-hover"
+                  aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-default bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-ink"
                 >
-                  <span>Visit Website</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <GitBranch
+                    className="h-4 w-4 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span>GitHub</span>
                 </Link>
-              ) : null}
+              </div>
 
-              <Link
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} on GitHub (opens in a new tab)`}
-                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-default bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-ink"
-              >
-                <GitBranch
-                  className="h-4 w-4 text-accent"
-                  aria-hidden="true"
-                />
-                <span>GitHub</span>
-              </Link>
+              {project.demoNote ? (
+                <p className="font-mono text-xs text-ink-secondary lg:text-right">
+                  {project.demoNote}
+                </p>
+              ) : null}
             </div>
           </div>
 

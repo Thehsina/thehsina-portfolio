@@ -212,11 +212,11 @@ export function ProjectsSection({
                       <article
                         key={project.slug}
                         aria-labelledby={`project-${project.slug}`}
-                        className="w-[88vw] shrink-0 sm:w-[78vw] lg:w-[min(56rem,74vw)]"
+                        className="flex w-[88vw] shrink-0 sm:w-[78vw] lg:w-[min(56rem,74vw)]"
                       >
                         <SpotlightSurface
-                          className="rounded-xl border border-border-default bg-surface p-3.5 transition-colors hover:border-border-strong sm:p-6"
-                          innerClassName="grid grid-cols-1 items-center gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-7"
+                          className="h-full w-full rounded-xl border border-border-default bg-surface p-3.5 transition-colors hover:border-border-strong sm:p-6"
+                          innerClassName="grid h-full grid-cols-1 items-center gap-3 sm:gap-4 lg:grid-cols-12 lg:gap-7"
                         >
                           <div className="lg:col-span-6">
                             <Link
@@ -308,6 +308,12 @@ export function ProjectsSection({
                                 <span>GitHub</span>
                               </Link>
                             </div>
+
+                            {project.demoNote ? (
+                              <p className="mt-2 hidden font-mono text-xs text-ink-secondary sm:block">
+                                {project.demoNote}
+                              </p>
+                            ) : null}
                           </div>
                         </SpotlightSurface>
                       </article>
@@ -327,7 +333,7 @@ export function ProjectsSection({
                   }}
                 />
               </div>
-              <span className="font-mono text-xs tabular-nums text-ink-muted">
+              <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-ink-muted">
                 0{activeIndex + 1} / 0{PROJECTS.length}
               </span>
             </div>
