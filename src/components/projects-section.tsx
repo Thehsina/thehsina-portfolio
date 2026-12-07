@@ -16,7 +16,7 @@ interface ProjectsSectionProps {
 }
 
 const CHROME_LABELS: Record<ProjectSlug, string> = {
-  minddo: "mindo-tau.vercel.app",
+  minddo: "minddo-tau.vercel.app",
   sellory: "sellory-nine.vercel.app",
   storynest: "storynest-rosy.vercel.app",
 };

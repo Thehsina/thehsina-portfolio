@@ -243,7 +243,7 @@ export const PROJECTS: readonly Project[] = [
       "Reusable Components",
       "Component Architecture",
     ],
-    liveUrl: "https://mindo-tau.vercel.app/",
+    liveUrl: "https://minddo-tau.vercel.app/login",
     githubUrl: "https://github.com/Thehsina/Mindo",
     homeImagePath: "/projects/minddo/cover.png",
     screenshots: [

@@ -23,7 +23,7 @@ const EXPERIENCE_ITEMS = [
     role: "Software Engineer",
     company: "Simplogics Solutions",
     location: "Technopark, Kerala",
-    period: "March 2022 – February 2024",
+    period: "March 2022 – August 2023",
     responsibilities: [
       "Built reusable React components that kept the product UI consistent and easier for the team to maintain.",
       "Connected frontend views to REST APIs, handling loading states, edge cases, and error recovery smoothly.",
@@ -134,20 +134,18 @@ export function ExperienceSection() {
                 {/* Numbered Milestone Node: Burnt Coral for Latest Role, Neutral Slate for Earlier Roles */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[calc(1.75rem+13px)] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors duration-300 sm:-left-[calc(2.25rem+13px)] ${
-                    item.isLatest
+                  className={`absolute -left-[calc(1.75rem+13px)] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors duration-300 sm:-left-[calc(2.25rem+13px)] ${item.isLatest
                       ? "border-accent bg-accent text-accent-foreground"
                       : "border-border-strong bg-surface-elevated text-ink-secondary"
-                  }`}
+                    }`}
                 >
                   {item.index}
                 </span>
 
                 <Reveal delayMs={idx * 70}>
                   <div
-                    className={`grid grid-cols-1 gap-3 sm:grid-cols-12 sm:gap-8 ${
-                      hasDivider ? "border-b border-border-subtle pb-10" : "pb-2"
-                    }`}
+                    className={`grid grid-cols-1 gap-3 sm:grid-cols-12 sm:gap-8 ${hasDivider ? "border-b border-border-subtle pb-10" : "pb-2"
+                      }`}
                   >
                     <div className="sm:col-span-4">
                       <div className="flex flex-wrap items-center gap-2">
@@ -183,9 +181,8 @@ export function ExperienceSection() {
                           >
                             <span
                               aria-hidden="true"
-                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                                item.isLatest ? "bg-accent" : "bg-border-strong"
-                              }`}
+                              className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${item.isLatest ? "bg-accent" : "bg-border-strong"
+                                }`}
                             />
                             <span>{point}</span>
                           </li>
