@@ -3,28 +3,28 @@
 import { VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-// Soft felt-piano lo-fi melody loop in C major (calm, warm, low-register notes)
+// Soft felt-piano melody loop in C major (clear on mobile speakers while staying warm)
 const SOFT_MELODY: readonly number[] = [
-  261.63, // C4
   329.63, // E4
   392.0,  // G4
   493.88, // B4
-  220.0,  // A3
-  261.63, // C4
-  329.63, // E4
-  392.0,  // G4
-  174.61, // F3
-  261.63, // C4
-  349.23, // F4
-  329.63, // E4
-  196.0,  // G3
+  587.33, // D5
   293.66, // D4
+  349.23, // F4
+  440.0,  // A4
+  523.25, // C5
+  261.63, // C4
   329.63, // E4
+  440.0,  // A4
   392.0,  // G4
+  293.66, // D4
+  392.0,  // G4
+  493.88, // B4
+  523.25, // C5
 ];
 
 const NOTE_STEP_MS = 850;
-const TARGET_GAIN = 0.055;
+const TARGET_GAIN = 0.1;
 
 interface SynthRefs {
   ctx: AudioContext;
@@ -70,48 +70,65 @@ export function AmbientAudioToggle() {
     const osc = ctx.createOscillator();
     const env = ctx.createGain();
 
-    // Pure sine wave with gentle soft-pad attack and smooth fade
     osc.type = "sine";
     osc.frequency.setValueAtTime(freq, now);
 
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.32, now + 0.14);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+    env.gain.linearRampToValueAtTime(0.36, now + 0.12);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
 
     osc.connect(env);
     env.connect(destination);
     osc.start(now);
-    osc.stop(now + 2.7);
+    osc.stop(now + 2.5);
   };
 
-  const startSynth = async () => {
+  const startSynth = () => {
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext })
         .webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) return false;
 
+    // On iOS Safari 17+, opt into playback audio session so ring/silent switch does not mute Web Audio
+    const navWithAudioSession = navigator as Navigator & {
+      audioSession?: { type: string };
+    };
+    if (navWithAudioSession.audioSession) {
+      try {
+        navWithAudioSession.audioSession.type = "playback";
+      } catch {
+        // Ignore unsupported audioSession assignment.
+      }
+    }
+
+    // Create and resume AudioContext synchronously within the tap gesture for mobile Safari/Chrome
     const ctx = new AudioCtx();
     if (ctx.state === "suspended") {
-      await ctx.resume();
+      void ctx.resume().catch(() => {});
     }
+
+    // Play a silent 1-sample buffer immediately to unlock iOS Web Audio output
+    const unlockBuffer = ctx.createBuffer(1, 1, 22050);
+    const unlockSource = ctx.createBufferSource();
+    unlockSource.buffer = unlockBuffer;
+    unlockSource.connect(ctx.destination);
+    unlockSource.start(0);
 
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(TARGET_GAIN, ctx.currentTime + 0.6);
+    master.gain.linearRampToValueAtTime(TARGET_GAIN, ctx.currentTime + 0.45);
 
-    // Warm low-pass filter keeps sound soft and velvety
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(620, ctx.currentTime);
+    filter.frequency.setValueAtTime(1050, ctx.currentTime);
     filter.Q.setValueAtTime(0.4, ctx.currentTime);
 
-    // Subtle soft echo tail so notes blend gently together
     const delay = ctx.createDelay(1.0);
     delay.delayTime.setValueAtTime(0.42, ctx.currentTime);
 
     const feedback = ctx.createGain();
-    feedback.gain.setValueAtTime(0.28, ctx.currentTime);
+    feedback.gain.setValueAtTime(0.26, ctx.currentTime);
 
     filter.connect(master);
     filter.connect(delay);
@@ -125,6 +142,9 @@ export function AmbientAudioToggle() {
     playSoftNote(ctx, filter, SOFT_MELODY[step]);
 
     const noteTimer = window.setInterval(() => {
+      if (ctx.state === "suspended") {
+        void ctx.resume().catch(() => {});
+      }
       step = (step + 1) % SOFT_MELODY.length;
       playSoftNote(ctx, filter, SOFT_MELODY[step]);
     }, NOTE_STEP_MS);
@@ -134,9 +154,11 @@ export function AmbientAudioToggle() {
       master,
       noteTimer,
     };
+
+    return true;
   };
 
-  const handleToggle = async () => {
+  const handleToggle = () => {
     if (isPlaying) {
       stopSynth();
       setIsPlaying(false);
@@ -144,8 +166,8 @@ export function AmbientAudioToggle() {
     }
 
     try {
-      await startSynth();
-      setIsPlaying(true);
+      const started = startSynth();
+      setIsPlaying(started);
     } catch {
       setIsPlaying(false);
     }

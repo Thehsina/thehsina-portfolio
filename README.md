@@ -37,6 +37,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - `npm run start` — Start production server
 - `npm run lint` — Run ESLint
 
+## Visitor Counter (Vercel + Upstash Redis)
+
+The `/api/visitor` route persists unique visitors via Upstash Redis when these environment variables are set:
+
+- `UPSTASH_REDIS_REST_URL`
+- `UPSTASH_REDIS_REST_TOKEN`
+- `VISITOR_BASE_OFFSET` *(optional starting offset)*
+
 ## Project Structure
 
 ```text
