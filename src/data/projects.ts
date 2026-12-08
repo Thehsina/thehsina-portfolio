@@ -699,7 +699,7 @@ export const PROJECTS: readonly Project[] = [
       "GitHub",
       "Responsive Web Design",
     ],
-    liveUrl: "https://crumbsdictionary-rosy.vercel.app",
+    liveUrl: "https://crumbs-dictionary.vercel.app",
     githubUrl: "https://github.com/Thehsina/crumbs-dictionary",
     homeImagePath: "/projects/crumbs-dictionary/cover.png",
     screenshots: [

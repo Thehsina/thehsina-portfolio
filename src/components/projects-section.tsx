@@ -18,7 +18,7 @@ interface ProjectsSectionProps {
 const CHROME_LABELS: Record<ProjectSlug, string> = {
   minddo: "minddo-tau.vercel.app",
   sellory: "sellory-nine.vercel.app",
-  "crumbs-dictionary": "crumbsdictionary-rosy.vercel.app",
+  "crumbs-dictionary": "crumbs-dictionary.vercel.app",
 };
 
 const LEAD_HOLD_PROGRESS = 0.14;
