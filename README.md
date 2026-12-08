@@ -1,4 +1,4 @@
-# Thehsina Ibrahim — Portfolio
+<img src="public/projects/crumbs-dictionary/logo-trimmed.png" alt="Crumb's Dictionary" width="320" />
 
 Personal frontend developer portfolio built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS**.
 

@@ -21,6 +21,10 @@ const CHROME_LABELS: Record<ProjectSlug, string> = {
   "crumbs-dictionary": "crumbs-dictionary.vercel.app",
 };
 
+const FEATURED_PROJECTS = PROJECTS.filter(
+  (project) => project.slug !== "crumbs-dictionary",
+);
+
 const LEAD_HOLD_PROGRESS = 0.14;
 const END_HOLD_PROGRESS = 0.94;
 
@@ -118,7 +122,9 @@ export function ProjectsSection({
       0,
     );
     const targetProgress =
-      PROJECTS.length > 1 ? index / (PROJECTS.length - 1) : 0;
+      FEATURED_PROJECTS.length > 1
+        ? index / (FEATURED_PROJECTS.length - 1)
+        : 0;
     const rawTarget =
       index === 0
         ? LEAD_HOLD_PROGRESS
@@ -132,8 +138,8 @@ export function ProjectsSection({
   };
 
   const activeIndex = Math.min(
-    PROJECTS.length - 1,
-    Math.round(progress * (PROJECTS.length - 1)),
+    FEATURED_PROJECTS.length - 1,
+    Math.round(progress * (FEATURED_PROJECTS.length - 1)),
   );
   const translateX = progress * maxTranslate;
 
@@ -167,7 +173,7 @@ export function ProjectsSection({
               </div>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
-                {PROJECTS.map((project, idx) => {
+                {FEATURED_PROJECTS.map((project, idx) => {
                   const isActive = idx === activeIndex;
                   return (
                     <button
@@ -200,7 +206,7 @@ export function ProjectsSection({
                     transform: `translate3d(-${translateX}px, 0, 0)`,
                   }}
                 >
-                  {PROJECTS.map((project) => {
+                  {FEATURED_PROJECTS.map((project) => {
                     const primaryScreen = project.screenshots[0];
                     const projectImages =
                       resolvedImagesByProject[project.slug] ?? {};
@@ -335,7 +341,7 @@ export function ProjectsSection({
                 />
               </div>
               <span className="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-ink-muted">
-                0{activeIndex + 1} / 0{PROJECTS.length}
+                0{activeIndex + 1} / 0{FEATURED_PROJECTS.length}
               </span>
             </div>
           </div>
@@ -364,7 +370,7 @@ export function ProjectsSection({
           </div>
 
           <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--space-gutter)] pb-3">
-            {PROJECTS.map((project) => {
+            {FEATURED_PROJECTS.map((project) => {
               const primaryScreen = project.screenshots[0];
               const projectImages = resolvedImagesByProject[project.slug] ?? {};
               const homeImage = resolvedHomeImages[project.slug];
