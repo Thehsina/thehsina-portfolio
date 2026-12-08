@@ -6,7 +6,7 @@ Personal frontend developer portfolio built with **Next.js 16**, **React 19**, *
 
 - **Minddo** — All-in-one personal life-management PWA powered by SAM (Smart Action Manager).
 - **Sellory** — Multi-tenant commerce operations platform for orders, inventory, invoicing, and analytics.
-- **StoryNest** — Interactive children's storybook web app with animated scenes and read-aloud narration.
+- **Crumb's Dictionary** — Interactive children's picture and phonics dictionary web app (*"Little bites of big words"*).
 
 ## Highlights
 

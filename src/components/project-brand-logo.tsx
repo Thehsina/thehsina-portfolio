@@ -22,11 +22,11 @@ const LOGO_ASSETS: Record<
     height: 344,
     className: "h-12 w-auto sm:h-16",
   },
-  storynest: {
-    src: "/projects/storynest/logo.png",
-    width: 759,
-    height: 159,
-    className: "h-11 w-auto sm:h-14",
+  "crumbs-dictionary": {
+    src: "/projects/crumbs-dictionary/logo-trimmed.png",
+    width: 1309,
+    height: 551,
+    className: "h-12 w-auto sm:h-16",
   },
 };
 
@@ -44,6 +44,7 @@ export function ProjectBrandLogo({ slug, title }: ProjectBrandLogoProps) {
         width={logo.width}
         height={logo.height}
         priority
+        unoptimized={slug === "crumbs-dictionary"}
         className={`${logo.className} object-contain`}
       />
     </span>

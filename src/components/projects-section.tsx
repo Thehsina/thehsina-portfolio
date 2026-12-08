@@ -18,7 +18,7 @@ interface ProjectsSectionProps {
 const CHROME_LABELS: Record<ProjectSlug, string> = {
   minddo: "minddo-tau.vercel.app",
   sellory: "sellory-nine.vercel.app",
-  storynest: "storynest-rosy.vercel.app",
+  "crumbs-dictionary": "crumbsdictionary-rosy.vercel.app",
 };
 
 const LEAD_HOLD_PROGRESS = 0.14;
@@ -236,7 +236,8 @@ export function ProjectsSection({
 
                           <div className="lg:col-span-6">
                             <span className="font-mono text-xs uppercase tracking-wider text-accent sm:text-sm">
-                              {project.index} &middot; {project.category}
+                              {project.index} &middot;{" "}
+                              {project.cardCategory ?? project.category}
                             </span>
 
                             <h3
@@ -247,7 +248,7 @@ export function ProjectsSection({
                             </h3>
 
                             <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-secondary sm:mt-2.5 sm:line-clamp-none sm:text-base">
-                              {project.summary}
+                              {project.cardSummary ?? project.summary}
                             </p>
 
                             <ul
@@ -391,7 +392,8 @@ export function ProjectsSection({
                     </Link>
 
                     <span className="mt-4 inline-block font-mono text-xs uppercase tracking-wider text-accent">
-                      {project.index} &middot; {project.category}
+                      {project.index} &middot;{" "}
+                      {project.cardCategory ?? project.category}
                     </span>
 
                     <h3 className="mt-1.5 text-xl font-semibold tracking-[-0.03em] text-ink">
@@ -399,7 +401,7 @@ export function ProjectsSection({
                     </h3>
 
                     <p className="mt-2 text-base leading-relaxed text-ink-secondary">
-                      {project.summary}
+                      {project.cardSummary ?? project.summary}
                     </p>
                   </div>
 

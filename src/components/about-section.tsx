@@ -13,7 +13,7 @@ interface AboutSectionProps {
 const ABOUT_PARAGRAPHS = [
   "I am **Thehsina Ibrahim**, a **Frontend Developer** based in **Dubai, UAE**, with over **3 years of experience** building responsive, user-focused web applications. Having worked across teams at **Simplogics Solutions**, **AMR Innovations**, and **Petra Wooden Industries** in **India and the UAE**, I have built reusable UI components, integrated REST APIs, and resolved real-world frontend issues.",
   "My focus is on crafting clean, maintainable interfaces and smooth user experiences. I specialize in the modern frontend ecosystem—working primarily with **React**, **Next.js**, **TypeScript**, and **Tailwind CSS** alongside **Redux Toolkit** and **Supabase**.",
-  "Beyond team projects, I enjoy building complete products from scratch—including **Minddo** (a daily productivity workspace), **Sellory** (a multi-business SaaS platform), and **StoryNest** (an interactive children's storytelling app).",
+  "Beyond team projects, I enjoy building complete products from scratch—including **Minddo** (a daily productivity workspace), **Sellory** (a multi-business SaaS platform), and **Crumb's Dictionary** (an interactive children's picture and phonics dictionary).",
 ] as const;
 
 const TECH_STACK: ReadonlyArray<{

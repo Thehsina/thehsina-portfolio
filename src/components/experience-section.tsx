@@ -224,7 +224,9 @@ export function ExperienceSection() {
                 full-featured personal projects, including{" "}
                 <strong className="font-semibold text-ink">Minddo</strong>,{" "}
                 <strong className="font-semibold text-ink">Sellory</strong>, and{" "}
-                <strong className="font-semibold text-ink">StoryNest</strong>.
+                <strong className="font-semibold text-ink">
+                  Crumb&apos;s Dictionary
+                </strong>.
               </p>
             </div>
           </div>

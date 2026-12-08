@@ -215,7 +215,7 @@ function renderVariantBody(screen: ProjectScreenshot, compact: boolean) {
           </div>
           <div className="flex flex-col justify-between rounded-md border border-border-subtle bg-surface p-2">
             <p className="text-xs font-medium leading-tight text-ink">
-              Split-screen spread
+              Open-book spread
             </p>
             <div className="space-y-1">
               <div className="h-1 w-5/6 rounded-full bg-border-strong" />
@@ -231,7 +231,7 @@ function renderVariantBody(screen: ProjectScreenshot, compact: boolean) {
           <div className="flex items-center justify-between rounded-md border border-border-accent bg-accent-subtle px-2.5 py-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink">
               <Volume2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              Expressive Female Voice
+              Read-Aloud Pronunciation
             </span>
             <span aria-hidden="true" className="flex items-end gap-0.5">
               <span className="h-2 w-0.5 rounded-full bg-accent/60" />
@@ -242,7 +242,7 @@ function renderVariantBody(screen: ProjectScreenshot, compact: boolean) {
           </div>
           {!compact ? (
             <p className="text-[11px] text-ink-secondary">
-              Audio narration synchronized with guided reading.
+              Word, definition, and example-sentence audio playback.
             </p>
           ) : null}
         </div>

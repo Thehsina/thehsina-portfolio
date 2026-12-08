@@ -1,4 +1,4 @@
-export type ProjectSlug = "minddo" | "storynest" | "sellory";
+export type ProjectSlug = "minddo" | "crumbs-dictionary" | "sellory";
 
 export type ScreenVariant =
   | "workspaces"
@@ -77,12 +77,14 @@ export interface Project {
   index: string;
   title: string;
   category: string;
+  cardCategory?: string;
   role: string;
   scope: string;
   status: string;
   tagline: string;
   subtitle?: string;
   summary: string;
+  cardSummary?: string;
   problem: string;
   architecture: string;
   architecturePoints: readonly ProjectArchitecturePoint[];
@@ -589,85 +591,87 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
-    slug: "storynest",
+    slug: "crumbs-dictionary",
     index: "03",
-    title: "StoryNest",
-    category: "Interactive Storytelling",
+    title: "Crumb's Dictionary",
+    category: "Picture & Phonics Dictionary",
+    cardCategory: "Interactive Picture Dictionary",
     role: "Frontend Developer",
-    scope: "Interactive Children's Storybook App",
+    scope: "Interactive Children's Dictionary App",
     status: "Live Production",
-    tagline:
-      "A cozy nest for magical stories. — Read, listen, and dream together.",
+    tagline: "Little bites of big words.",
     summary:
-      "An interactive children's storybook web application designed to turn reading and bedtime into a calm, tactile, and magical experience.",
+      "An interactive children's picture and phonics dictionary web application designed to turn early vocabulary building into a calm, tactile, and screen-friendly experience.",
+    cardSummary:
+      "A tactile, open-book web dictionary featuring 500 illustrated words, syllable breakdowns, and gentle read-aloud pronunciation for early learners.",
     problem:
-      "Many digital reading tools for kids feel static, noisy, or cluttered with ads and sign-up walls. StoryNest brings together 12 original illustrated stories across five themes (Bedtime, Adventure, Nature, Space, and Friendship) in a distraction-free reader—combining tappable scene animations, synthesized sound effects, read-aloud narration, and private localStorage bookmarks.",
+      "Many digital learning apps for young children feel noisy, robotic, or cluttered with ads and sign-up walls. Crumb's Dictionary brings together 500 illustrated words across 12 everyday themes (Animals, Nature, Vehicles, Food, Space, and more) in a distraction-free open-book reader—combining syllable breakdowns, kid-friendly definitions, gentle audio pronunciation, A–Z index tabs, and private localStorage favorites.",
     architecture:
-      "Built with React 19, TypeScript, Vite, React Router, Tailwind CSS, and Framer Motion, combining procedural Web Audio API sound effects, hybrid per-page audio with Web Speech API fallback, and private localStorage progress and favorites.",
+      "Built with React 19, TypeScript, Vite, React Router, Tailwind CSS, and Framer Motion, combining Web Audio API chimes, multi-layer pronunciation audio with Web Speech API fallback, and private localStorage favorites.",
     architecturePoints: [
       {
-        label: "Tactile Motion & Audio",
+        label: "Word Cards & Phonics",
         detail:
-          "Framer Motion springs, floating particle bursts, and procedural Web Audio API chimes bring tappable scene objects to life.",
+          "Tappable picture cards trigger Framer Motion transitions, Web Audio chimes, and color-coded syllable breakdowns.",
       },
       {
-        label: "Hybrid Narration Flow",
+        label: "Multi-Layer Pronunciation",
         detail:
-          "Per-page narration audio automatically falls back to a female storyteller Web Speech API voice with accessible mute controls.",
+          "Dedicated word, meaning, and example-sentence playback with natural voice selection and Web Speech API fallback.",
       },
       {
-        label: "Adaptive Spreads & Storage",
+        label: "Open-Book Spreads & Storage",
         detail:
-          "Desktop keyboard/swipe spreads transition into vertical scroll-snap pages on mobile with private localStorage favorites and bookmarks.",
+          "Two-page spreads with clickable A–Z edge tabs adapt cleanly to single-page mobile reading, search, and localStorage favorites.",
       },
     ],
     features: [
-      "Interactive Illustrated Scenes with Framer Motion animations, floating particle bursts, and Web Audio chimes.",
-      "Hybrid Read-Aloud Narration pairing per-page audio with a female storyteller Web Speech API fallback.",
-      "Immersive Split-Screen Reader matching custom story atmospheres with Fraunces & DM Sans typography.",
-      "Adaptive Desktop & Mobile Flow with keyboard/swipe spreads, scroll-snap reading, and localStorage progress saving.",
+      "Interactive Illustrated Word Cards with Framer Motion transitions, Web Audio chimes, and color-coded phonics syllable breakdowns.",
+      "Multi-Layer Read-Aloud Pronunciation for words, meanings, and example sentences with Web Speech API fallback.",
+      "Tactile Open-Book Reader with warm cream paper styling, chapter bookmarks, and clickable A–Z edge tabs.",
+      "Adaptive Desktop & Mobile Flow with keyboard/swipe page-turns, instant search, and localStorage favorites.",
     ],
     featureCards: [
       {
-        title: "Interactive Illustrated Scenes",
+        title: "Interactive Illustrated Word Cards",
         description:
-          "Tappable story objects trigger Framer Motion animations, floating particle bursts, and procedural Web Audio chimes.",
+          "Tappable picture cards trigger smooth Framer Motion transitions, tactile Web Audio chimes, and color-coded phonics syllable breakdowns.",
         icon: "sparkles",
       },
       {
-        title: "Hybrid Read-Aloud Narration",
+        title: "Multi-Layer Read-Aloud Pronunciation",
         description:
-          "Per-page narration audio paired with an automatic female storyteller Web Speech API fallback and mute controls.",
+          "Dedicated word, meaning, and example-sentence audio playback powered by natural voice selection with an automatic Web Speech API fallback and voice controls.",
         icon: "volume",
       },
       {
-        title: "Immersive Split-Screen Reader",
+        title: "Tactile Open-Book Reader",
         description:
-          "Distraction-free two-pane layout matching custom story atmospheres with warm, readable typography (Fraunces & DM Sans).",
-        icon: "layout",
+          "Distraction-free two-page book spread with warm cream paper styling, readable typography, chapter bookmarks, and clickable A–Z edge tabs.",
+        icon: "book",
       },
       {
         title: "Adaptive Desktop & Mobile Flow",
         description:
-          "Keyboard and swipe spreads on desktop, switching to vertical scroll-snap reading with local favorites and progress saving on mobile.",
+          "Keyboard arrow and swipe page-turns across desktop spreads, seamlessly adapting to touch-friendly single-page reading, instant search, and local favorites on mobile.",
         icon: "smartphone",
       },
     ],
     spotlightHighlight: {
-      badge: "Reading UX",
-      title: "Tactile Storytelling, Procedural Chimes & Hybrid Voice",
+      badge: "Learning UX",
+      title: "Tactile Open-Book Spreads, Phonics & Gentle Pronunciation",
       summary:
-        "Pairs custom illustrated story atmospheres and Fraunces & DM Sans typography with Framer Motion interactivity and ad-free local bookmarking.",
+        "Combines 500 illustrated words across 12 everyday themes, warm open-book typography, Framer Motion transitions, and ad-free localStorage favorites.",
       points: [
         {
-          label: "Zero Clutter or Sign-Up Walls",
+          label: "500 Words · 12 Themes · A–Z Tabs",
           detail:
-            "12 illustrated stories across 5 themes open immediately with localStorage favorites and reading progress.",
+            "Open immediately with zero ads or sign-up walls, color-coded phonics syllables, and private favorites.",
         },
         {
-          label: "Resilient Audio Engine",
+          label: "Layered Voice Playback",
           detail:
-            "Per-page recorded narration transitions seamlessly to a Web Speech API storyteller fallback.",
+            "Plays word, definition, and example sentences with natural voice selection and Web Speech API fallback.",
         },
       ],
     },
@@ -695,64 +699,64 @@ export const PROJECTS: readonly Project[] = [
       "GitHub",
       "Responsive Web Design",
     ],
-    liveUrl: "https://storynest-rosy.vercel.app/",
-    githubUrl: "https://github.com/Thehsina/storynest",
-    homeImagePath: "/projects/storynest/cover.png",
+    liveUrl: "https://crumbsdictionary-rosy.vercel.app",
+    githubUrl: "https://github.com/Thehsina/crumbs-dictionary",
+    homeImagePath: "/projects/crumbs-dictionary/cover.png",
     screenshots: [
       {
-        id: "split-screen-canvas",
-        title: "Interactive Illustrated Scenes",
+        id: "word-cards",
+        title: "Interactive Illustrated Word Cards",
         caption:
-          "Tappable story objects trigger Framer Motion animations, floating particle bursts, and procedural Web Audio chimes.",
-        badge: "Motion & Audio · 01",
-        imagePath: "/projects/storynest/split-screen-canvas.png",
+          "Explore 500 illustrated words across 12 everyday themes with tappable phonics syllable breakdowns and gentle Web Audio chimes.",
+        badge: "Phonics & Motion · 01",
+        imagePath: "/projects/crumbs-dictionary/word-cards.png",
         variant: "assistant",
         screenItems: [
-          "Tappable scene objects",
-          "Framer Motion particle bursts",
-          "Procedural Web Audio chimes",
+          "500 illustrated words",
+          "12 everyday themes",
+          "Syllables & tactile chimes",
         ],
       },
       {
-        id: "audio-narration",
-        title: "Hybrid Read-Aloud Narration",
+        id: "audio-pronunciation",
+        title: "Multi-Layer Read-Aloud Pronunciation",
         caption:
-          "Per-page narration audio paired with an automatic female storyteller Web Speech API fallback and mute controls.",
-        badge: "Web Speech & Audio · 02",
-        imagePath: "/projects/storynest/audio-narration.png",
+          "Hear every word, kid-friendly definition, and example sentence read aloud with natural voice selection and Web Speech API fallback.",
+        badge: "Audio & Speech · 02",
+        imagePath: "/projects/crumbs-dictionary/audio-pronunciation.png",
         variant: "audio",
         screenItems: [
-          "Per-page narration audio",
-          "Web Speech API fallback",
-          "Instant mute controls",
+          "Word pronunciation",
+          "Meaning & example audio",
+          "Natural voice controls",
         ],
       },
       {
-        id: "interactive-reader",
-        title: "Immersive Split-Screen Reader",
+        id: "open-book-reader",
+        title: "Tactile Open-Book Reader",
         caption:
-          "Distraction-free two-pane layout matching custom story atmospheres with Fraunces & DM Sans typography.",
-        badge: "Split Reader · 03",
-        imagePath: "/projects/storynest/interactive-reader.png",
-        variant: "reader",
+          "Browse a calm two-page cream-paper dictionary spread with clickable A–Z edge tabs and private chapter bookmarks.",
+        badge: "Open-Book Spread · 03",
+        imagePath: "/projects/crumbs-dictionary/open-book-reader.png",
+        variant: "story-canvas",
         screenItems: [
-          "5 story themes",
-          "Fraunces & DM Sans type",
-          "Zero ads or sign-up walls",
+          "Cream-paper book spread",
+          "Clickable A–Z edge tabs",
+          "Chapter bookmarks",
         ],
       },
       {
         id: "mobile-responsive",
         title: "Adaptive Desktop & Mobile Flow",
         caption:
-          "Keyboard and swipe spreads on desktop, switching to vertical scroll-snap reading and localStorage bookmarks on mobile.",
+          "Flip pages with arrow keys or swipes on desktop, or switch to single-page reading, instant search, and saved favorites on mobile.",
         badge: "Responsive · 04",
-        imagePath: "/projects/storynest/mobile-responsive.png",
+        imagePath: "/projects/crumbs-dictionary/mobile-responsive.png",
         variant: "responsive",
         screenItems: [
-          "Desktop keyboard & swipe",
-          "Mobile scroll-snap pages",
-          "Private localStorage saves",
+          "Keyboard & swipe turns",
+          "Instant word search",
+          "Private localStorage favorites",
         ],
       },
     ],
