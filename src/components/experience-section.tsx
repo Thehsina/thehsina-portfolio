@@ -5,8 +5,23 @@ import { Reveal } from "@/components/reveal";
 
 const EXPERIENCE_ITEMS = [
   {
+    id: "independent-projects",
     index: "01",
     isLatest: true,
+    role: "Independent Projects",
+    company: "Minddo · Sellory · Crumb's Dictionary · StoryNest",
+    location: "Dubai, UAE",
+    period: "Feb 2026 – Present",
+    responsibilities: [
+      "Built Minddo (React 19, Redux Toolkit, Supabase RLS, PWA with SAM multi-intent actions; closed testing finished and in Google Play Store production review).",
+      "Engineered Sellory (multi-tenant commerce SaaS with Next.js, TypeScript, Supabase SSR, PostgreSQL RLS, and atomic RPCs).",
+      "Created Crumb's Dictionary (500 illustrated words with read-aloud pronunciation) and StoryNest (interactive storytelling with narration and animation).",
+    ],
+  },
+  {
+    id: "petra-wooden-industries",
+    index: "02",
+    isLatest: false,
     role: "IT Coordinator",
     company: "Petra Wooden Industries",
     location: "Dubai",
@@ -18,7 +33,8 @@ const EXPERIENCE_ITEMS = [
     ],
   },
   {
-    index: "02",
+    id: "simplogics-solutions",
+    index: "03",
     isLatest: false,
     role: "Software Engineer",
     company: "Simplogics Solutions",
@@ -31,7 +47,8 @@ const EXPERIENCE_ITEMS = [
     ],
   },
   {
-    index: "03",
+    id: "amr-innovations",
+    index: "04",
     isLatest: false,
     role: "Junior Software Developer",
     company: "AMR Innovations",
@@ -109,14 +126,14 @@ export function ExperienceSection() {
             </div>
 
             <span className="rounded-full border border-border-default bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink-secondary">
-              February 2021 &ndash; January 2025 &middot; 3+ Years Experience
+              February 2021 &ndash; Present &middot; 4 Years Experience
             </span>
           </div>
         </Reveal>
 
         <ol
           ref={listRef}
-          className="relative space-y-10 border-l border-border-default pl-7 sm:pl-9"
+          className="relative ml-3.5 space-y-10 border-l border-border-default pl-7 sm:ml-4 sm:pl-9"
         >
           {/* Scroll-Lit Coral Accent Rail */}
           <span
@@ -129,14 +146,15 @@ export function ExperienceSection() {
             const hasDivider = idx < EXPERIENCE_ITEMS.length - 1;
 
             return (
-              <li key={`${item.company}-${item.period}`} className="relative">
+              <li key={item.id} className="relative">
                 {/* Numbered Milestone Node: Burnt Coral for Latest Role, Neutral Slate for Earlier Roles */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[calc(1.75rem+13px)] top-0.5 flex h-6 w-6 items-center justify-center rounded-full border font-mono text-xs font-semibold transition-colors duration-300 sm:-left-[calc(2.25rem+13px)] ${item.isLatest
+                  className={`absolute -left-[calc(1.75rem+0.5px)] top-0 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full border font-mono text-[11px] font-semibold leading-none tabular-nums transition-colors duration-300 sm:-left-[calc(2.25rem+0.5px)] sm:h-8 sm:w-8 sm:text-xs ${
+                    item.isLatest
                       ? "border-accent bg-accent text-accent-foreground"
                       : "border-border-strong bg-surface-elevated text-ink-secondary"
-                    }`}
+                  }`}
                 >
                   {item.index}
                 </span>
@@ -153,7 +171,7 @@ export function ExperienceSection() {
                         </p>
                         {item.isLatest ? (
                           <span className="rounded-full border border-border-accent bg-accent-subtle px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
-                            Latest
+                            Current
                           </span>
                         ) : null}
                       </div>
@@ -194,43 +212,6 @@ export function ExperienceSection() {
             );
           })}
         </ol>
-
-        {/* Career Break & Independent Product Builds (Jan 2025 - Present) */}
-        <Reveal delayMs={210}>
-          <div className="mt-8 grid grid-cols-1 gap-3 rounded-xl border border-border-default bg-surface p-5 sm:grid-cols-12 sm:gap-8 sm:p-6">
-            <div className="sm:col-span-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="font-mono text-xs font-medium text-ink sm:text-sm">
-                  <time>January 2025 &ndash; Present</time>
-                </p>
-                <span className="rounded-full border border-border-accent bg-accent-subtle px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
-                  Current
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs font-medium text-ink-secondary sm:text-sm">
-                Dubai, UAE
-              </p>
-            </div>
-
-            <div className="sm:col-span-8">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink sm:text-xl">
-                  Career Break &amp; Independent Projects
-                </h3>
-              </div>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink/85 sm:text-base">
-                Focused on family and parenting while continuing to pursue
-                frontend development through designing and building
-                full-featured personal projects, including{" "}
-                <strong className="font-semibold text-ink">Minddo</strong>,{" "}
-                <strong className="font-semibold text-ink">Sellory</strong>, and{" "}
-                <strong className="font-semibold text-ink">
-                  Crumb&apos;s Dictionary
-                </strong>.
-              </p>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

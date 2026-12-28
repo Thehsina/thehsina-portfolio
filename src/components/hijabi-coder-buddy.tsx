@@ -20,7 +20,7 @@ const SPEECH_BY_MODE: Record<BuddyMode, string> = {
 const CLICK_QUOTES = [
   "Hi! I'm a Frontend Dev 👋",
   "React · Next.js · TypeScript",
-  "Listening to lo-fi beats 🎧",
+  "Supabase RLS · PWA builds ⚡",
   "Check out Minddo & Sellory! ✨",
 ] as const;
 

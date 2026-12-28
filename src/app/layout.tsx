@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { AmbientAudioToggle } from "@/components/ambient-audio-toggle";
 import { CursorSpotlight } from "@/components/cursor-spotlight";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -69,7 +68,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <CursorSpotlight />
-        <AmbientAudioToggle />
       </body>
     </html>
   );
