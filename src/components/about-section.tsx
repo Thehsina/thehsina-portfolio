@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import { Reveal } from "@/components/reveal";
 import { ScrollHighlightText } from "@/components/scroll-highlight-text";
 import {
@@ -12,8 +13,7 @@ interface AboutSectionProps {
 
 const ABOUT_PARAGRAPHS = [
   "I’m **Thehsina Ibrahim**, a **Frontend Developer** based in **Dubai, UAE**, with **4 years of experience** building responsive, user-focused web applications. I’ve worked with teams at **Simplogics Solutions**, **AMR Innovations**, and **Petra Wooden Industries** in **India and the UAE**, building reusable UI components, integrating REST APIs, and resolving real-world frontend issues.",
-  "I focus on clean, maintainable interfaces and smooth user experiences, working primarily with **React**, **Next.js**, **TypeScript**, and **Tailwind CSS**, alongside **Redux Toolkit** and **Supabase**.",
-  "Beyond team projects, I enjoy building complete products from scratch, including **Minddo**, **Sellory**, and **Crumb’s Dictionary**.",
+  "Beyond team projects, I enjoy building complete products from scratch, including **Minddo**, **Sellory**, and **Crumb’s Dictionary**. **Minddo** has completed closed testing and is now in **Google Play production review**.",
 ] as const;
 
 const TECH_STACK: ReadonlyArray<{
@@ -45,30 +45,18 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
     >
       <div className="mx-auto w-full max-w-[var(--width-content)] px-[var(--space-gutter)]">
         <Reveal>
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Bio Column */}
-            <div className="lg:col-span-7">
-              <h2
-                id="about-heading"
-                className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl"
-              >
-                About <span className="text-accent">Me</span>
-              </h2>
-
-              <ScrollHighlightText paragraphs={ABOUT_PARAGRAPHS} />
-            </div>
-
-            {/* Portrait Column on Right Side of About Me */}
-            <div className="lg:col-span-5">
-              <div className="animate-portrait-float mx-auto w-full max-w-[320px] lg:mr-0 lg:ml-auto">
-                <div className="group/portrait relative w-full rounded-xl border border-border-default bg-surface p-2 transition-all duration-300 ease-out hover:-translate-y-1 hover:rotate-1 hover:border-border-accent hover:shadow-[0_14px_34px_-12px_rgba(234,88,12,0.22)]">
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10">
+            {/* Portrait Column: Top on Mobile, Right Rectangle on Desktop */}
+            <div className="order-1 lg:order-2">
+              <div className="animate-portrait-float mx-auto w-full max-w-[210px] sm:max-w-[240px] lg:mx-0 lg:max-w-[260px]">
+                <div className="group/portrait relative w-full rounded-xl border border-border-default bg-surface p-1.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:rotate-1 hover:border-border-accent hover:shadow-[0_14px_34px_-12px_rgba(234,88,12,0.22)]">
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-surface-elevated">
                     {hasProfilePhoto ? (
                       <Image
                         src="/thehsina-portrait.jpg"
                         alt="Thehsina Ibrahim, Frontend Developer"
                         fill
-                        sizes="(max-width: 1024px) 320px, 340px"
+                        sizes="(max-width: 1024px) 240px, 260px"
                         className="object-cover object-top transition-transform duration-500 ease-out group-hover/portrait:scale-[1.04]"
                       />
                     ) : (
@@ -86,43 +74,49 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
                 </div>
               </div>
             </div>
+
+            {/* Bio + 2-Row Tech Stack Pills: Below Photo on Mobile, Left on Desktop */}
+            <div className="order-2 min-w-0 lg:order-1">
+              <h2
+                id="about-heading"
+                className="text-2xl font-bold uppercase tracking-[-0.02em] text-ink sm:text-[28px]"
+              >
+                About <span className="text-accent">Me</span>
+              </h2>
+
+              <ScrollHighlightText paragraphs={ABOUT_PARAGRAPHS} />
+
+              <ul
+                aria-label="Core tech stack"
+                className="mt-6 flex min-w-0 flex-wrap gap-2"
+              >
+                {TECH_STACK.map((item, idx) => (
+                  <Fragment key={item.label}>
+                    <li className="max-w-full">
+                      <Reveal delayMs={idx * 28}>
+                        <div className="group flex max-w-full cursor-default items-center gap-1.5 rounded-full border border-border-default bg-surface px-3 py-1.5 text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-elevated hover:[box-shadow:var(--shadow-pill-hover)]">
+                          <TechStackLogo
+                            name={item.icon}
+                            className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12"
+                          />
+                          <span className="truncate text-[13px] font-medium tracking-tight text-ink">
+                            {item.label}
+                          </span>
+                        </div>
+                      </Reveal>
+                    </li>
+                    {idx === 6 ? (
+                      <li
+                        aria-hidden="true"
+                        className="hidden xl:block xl:h-0 xl:basis-full xl:-my-1"
+                      />
+                    ) : null}
+                  </Fragment>
+                ))}
+              </ul>
+            </div>
           </div>
         </Reveal>
-
-        {/* Tech Stack with Brand Logos */}
-        <div className="mt-8 flex min-w-0 flex-col gap-4 border-t border-border-subtle pt-8 sm:mt-10 sm:pt-9">
-          <Reveal>
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-lg font-semibold tracking-[-0.03em] text-ink sm:text-xl">
-                Tech <span className="text-accent">Stack</span>
-              </h3>
-              <span className="font-mono text-xs text-ink-muted">
-                Core tools I build with
-              </span>
-            </div>
-          </Reveal>
-
-          <ul
-            aria-label="Core tech stack"
-            className="flex min-w-0 flex-wrap gap-2.5 sm:gap-3"
-          >
-            {TECH_STACK.map((item, idx) => (
-              <li key={item.label} className="max-w-full">
-                <Reveal delayMs={idx * 35}>
-                  <div className="group flex max-w-full cursor-default items-center gap-2 rounded-full border border-border-default bg-surface px-3.5 py-2 text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-elevated hover:[box-shadow:var(--shadow-pill-hover)] sm:gap-2.5 sm:px-4 sm:py-2.5">
-                    <TechStackLogo
-                      name={item.icon}
-                      className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 sm:h-[18px] sm:w-[18px]"
-                    />
-                    <span className="truncate text-sm font-normal tracking-tight text-ink sm:text-base">
-                      {item.label}
-                    </span>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

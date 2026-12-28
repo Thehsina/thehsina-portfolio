@@ -103,11 +103,11 @@ export function ScrollHighlightText({ paragraphs }: ScrollHighlightTextProps) {
   let globalIndex = 0;
 
   return (
-    <div ref={containerRef} className="mt-4 space-y-4">
+    <div ref={containerRef} className="mt-3 space-y-3">
       {wordParagraphs.map((words, pIdx) => (
         <p
           key={pIdx}
-          className="text-base leading-[1.7] sm:text-lg md:text-[19px]"
+          className="text-sm leading-relaxed sm:text-base sm:leading-[1.68]"
         >
           {words.map((token, wIdx) => {
             const currentIndex = globalIndex++;
