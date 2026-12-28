@@ -40,10 +40,10 @@ const EDITORIAL_STATS: readonly EditorialStatItem[] = [
 const COUNT_DURATION_MS = 800;
 
 /**
- * Compact 4-card single-row Bento strip rendered above the fold on the landing page.
+ * Compact 4-card single-row statistics strip rendered after the About section.
  */
-export function HeroStatsRow() {
-  const containerRef = useRef<HTMLDivElement>(null);
+export function StatsSection() {
+  const containerRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [introFinished, setIntroFinished] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -141,68 +141,70 @@ export function HeroStatsRow() {
   }, [active, reducedMotion]);
 
   return (
-    <div
+    <section
       ref={containerRef}
       aria-label="Portfolio stats"
-      className="mt-10 w-full text-left sm:mt-12"
+      className="border-t border-border-default py-10 sm:py-12"
     >
-      <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {EDITORIAL_STATS.map((stat, idx) => {
-          const shownValue = active ? counts[idx] : 0;
-          const formattedValue = String(shownValue).padStart(2, "0");
+      <div className="mx-auto w-full max-w-[var(--width-content)] px-[var(--space-gutter)]">
+        <div className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          {EDITORIAL_STATS.map((stat, idx) => {
+            const shownValue = active ? counts[idx] : 0;
+            const formattedValue = String(shownValue).padStart(2, "0");
 
-          return (
-            <div
-              key={stat.id}
-              style={
-                !reducedMotion
-                  ? { transitionDelay: `${idx * 75}ms` }
-                  : undefined
-              }
-              className={`min-w-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                active
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-3 opacity-0"
-              }`}
-            >
+            return (
               <div
-                className={`flex h-full min-w-0 flex-col justify-center rounded-xl border px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:py-5 ${
-                  stat.featured
-                    ? "border-border-accent bg-accent-subtle hover:border-accent"
-                    : "border-border-default bg-surface-elevated hover:border-border-strong hover:bg-surface"
+                key={stat.id}
+                style={
+                  !reducedMotion
+                    ? { transitionDelay: `${idx * 75}ms` }
+                    : undefined
+                }
+                className={`min-w-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  active
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-3 opacity-0"
                 }`}
               >
-                <div className="flex items-baseline justify-between gap-2">
-                  <p
-                    className={`text-3xl font-bold leading-none tracking-[-0.04em] tabular-nums sm:text-4xl ${
-                      stat.featured ? "text-accent" : "text-ink"
-                    }`}
-                  >
-                    {formattedValue}
-                    {stat.suffix ? (
-                      <span className="text-accent">{stat.suffix}</span>
+                <div
+                  className={`flex h-full min-w-0 flex-col justify-center rounded-xl border px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 sm:px-5 sm:py-5 ${
+                    stat.featured
+                      ? "border-border-accent bg-accent-subtle hover:border-accent"
+                      : "border-border-default bg-surface-elevated hover:border-border-strong hover:bg-surface"
+                  }`}
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <p
+                      className={`text-3xl font-bold leading-none tracking-[-0.04em] tabular-nums sm:text-4xl ${
+                        stat.featured ? "text-accent" : "text-ink"
+                      }`}
+                    >
+                      {formattedValue}
+                      {stat.suffix ? (
+                        <span className="text-accent">{stat.suffix}</span>
+                      ) : null}
+                    </p>
+
+                    {stat.tag ? (
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-accent"
+                        />
+                        {stat.tag}
+                      </span>
                     ) : null}
+                  </div>
+
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary sm:text-xs">
+                    {stat.label}
                   </p>
-
-                  {stat.tag ? (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-accent">
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-accent"
-                      />
-                      {stat.tag}
-                    </span>
-                  ) : null}
                 </div>
-
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-secondary sm:text-xs">
-                  {stat.label}
-                </p>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

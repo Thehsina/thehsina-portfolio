@@ -20,18 +20,20 @@ const TECH_STACK: ReadonlyArray<{
   label: string;
   icon: TechStackIconName;
 }> = [
-  { label: "React", icon: "react" },
+  { label: "React.js", icon: "react" },
   { label: "Next.js", icon: "nextjs" },
   { label: "TypeScript", icon: "typescript" },
   { label: "JavaScript", icon: "javascript" },
-  { label: "Tailwind CSS", icon: "tailwind" },
   { label: "Redux Toolkit", icon: "redux" },
-  { label: "Supabase", icon: "supabase" },
-  { label: "PostgreSQL", icon: "postgresql" },
+  { label: "Tailwind CSS", icon: "tailwind" },
   { label: "HTML5", icon: "html5" },
   { label: "CSS3", icon: "css3" },
+  { label: "REST APIs", icon: "restapi" },
+  { label: "Supabase", icon: "supabase" },
+  { label: "PostgreSQL", icon: "postgresql" },
+  { label: "Git", icon: "git" },
   { label: "Vite", icon: "vite" },
-  { label: "GitHub", icon: "github" },
+  { label: "PWA", icon: "pwa" },
 ];
 
 export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
@@ -92,8 +94,8 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
         </Reveal>
 
         {/* Tech Stack with Brand Logos */}
-        <Reveal delayMs={140}>
-          <div className="mt-8 flex flex-col gap-4 border-t border-border-subtle pt-8 sm:mt-10 sm:pt-9">
+        <div className="mt-8 flex min-w-0 flex-col gap-4 border-t border-border-subtle pt-8 sm:mt-10 sm:pt-9">
+          <Reveal>
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-lg font-semibold tracking-[-0.03em] text-ink sm:text-xl">
                 Tech <span className="text-accent">Stack</span>
@@ -102,27 +104,29 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
                 Core tools I build with
               </span>
             </div>
+          </Reveal>
 
-            <ul
-              aria-label="Core tech stack"
-              className="flex flex-wrap gap-2.5 sm:gap-3"
-            >
-              {TECH_STACK.map((item) => (
-                <li key={item.label}>
-                  <div className="group flex cursor-default items-center gap-2 rounded-full border border-border-default bg-surface px-3.5 py-2 text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated hover:[box-shadow:var(--shadow-pill-hover)] sm:gap-2.5 sm:px-4 sm:py-2.5">
+          <ul
+            aria-label="Core tech stack"
+            className="flex min-w-0 flex-wrap gap-2.5 sm:gap-3"
+          >
+            {TECH_STACK.map((item, idx) => (
+              <li key={item.label} className="max-w-full">
+                <Reveal delayMs={idx * 35}>
+                  <div className="group flex max-w-full cursor-default items-center gap-2 rounded-full border border-border-default bg-surface px-3.5 py-2 text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-elevated hover:[box-shadow:var(--shadow-pill-hover)] sm:gap-2.5 sm:px-4 sm:py-2.5">
                     <TechStackLogo
                       name={item.icon}
                       className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 sm:h-[18px] sm:w-[18px]"
                     />
-                    <span className="text-sm font-normal tracking-tight text-ink sm:text-base">
+                    <span className="truncate text-sm font-normal tracking-tight text-ink sm:text-base">
                       {item.label}
                     </span>
                   </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

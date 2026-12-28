@@ -415,27 +415,27 @@
 }
 
 .buddy-walk-body {
-  animation: buddy-walk-bounce 0.78s ease-in-out infinite;
+  animation: buddy-walk-bounce 0.95s ease-in-out infinite;
 }
 
 .buddy-walk-limb-a {
-  animation: buddy-walk-a 0.78s ease-in-out infinite;
+  animation: buddy-walk-a 0.95s ease-in-out infinite;
 }
 
 .buddy-walk-limb-b {
-  animation: buddy-walk-b 0.78s ease-in-out infinite;
+  animation: buddy-walk-b 0.95s ease-in-out infinite;
 }
 
 .buddy-run-body {
-  animation: buddy-run-bounce 0.44s ease-in-out infinite;
+  animation: buddy-run-bounce 0.62s ease-in-out infinite;
 }
 
 .buddy-limb-a {
-  animation: buddy-swing-a 0.44s ease-in-out infinite;
+  animation: buddy-swing-a 0.62s ease-in-out infinite;
 }
 
 .buddy-limb-b {
-  animation: buddy-swing-b 0.44s ease-in-out infinite;
+  animation: buddy-swing-b 0.62s ease-in-out infinite;
 }
 
 .buddy-fly-body {

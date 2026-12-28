@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroStatsRow } from "@/components/stats-section";
 
 interface HeroSectionProps {
   hasProfilePhoto?: boolean;
@@ -12,7 +11,7 @@ export function HeroSection({ hasProfilePhoto = true }: HeroSectionProps) {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center overflow-x-clip pt-6 pb-16 text-center sm:py-10"
+      className="relative flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center overflow-x-clip py-16 text-center sm:py-20"
     >
       {/* Faint Engineering Grid Backdrop */}
       <div
@@ -41,7 +40,7 @@ export function HeroSection({ hasProfilePhoto = true }: HeroSectionProps) {
 
       <div className="mx-auto flex w-full max-w-[var(--width-content)] flex-col items-center px-[var(--space-gutter)]">
         {/* Availability Status Pill */}
-        <div className="animate-hero-stagger mb-5 inline-flex items-center gap-2 rounded-full border border-border-default bg-surface px-3.5 py-1.5 font-mono text-xs text-ink-secondary">
+        <div className="animate-hero-stagger mb-7 inline-flex items-center gap-2 rounded-full border border-border-default bg-surface px-3.5 py-1.5 font-mono text-xs text-ink-secondary">
           <span
             aria-hidden="true"
             className="relative flex h-2 w-2 items-center justify-center"
@@ -104,7 +103,7 @@ export function HeroSection({ hasProfilePhoto = true }: HeroSectionProps) {
         {/* Action Buttons */}
         <div
           style={{ animationDelay: "340ms" }}
-          className="animate-hero-stagger mt-6 flex flex-wrap items-center justify-center gap-3"
+          className="animate-hero-stagger mt-8 flex flex-wrap items-center justify-center gap-3"
         >
           <Link
             href="#projects"
@@ -121,9 +120,6 @@ export function HeroSection({ hasProfilePhoto = true }: HeroSectionProps) {
             Contact Me
           </Link>
         </div>
-
-        {/* 4-Stat Circular Ring Row in former SCROLL position */}
-        <HeroStatsRow />
       </div>
     </section>
   );

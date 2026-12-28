@@ -8,6 +8,7 @@ import { HijabiCoderBuddy } from "@/components/hijabi-coder-buddy";
 import { LandingIntro } from "@/components/landing-intro";
 import { ProjectsSection } from "@/components/projects-section";
 import { SiteFooter } from "@/components/site-footer";
+import { StatsSection } from "@/components/stats-section";
 import { PROJECTS, type ProjectSlug } from "@/data/projects";
 import {
   resolveProjectHomeImage,
@@ -43,6 +44,7 @@ export default function Home() {
       <LandingIntro />
       <HeroSection hasProfilePhoto={hasProfilePhoto} />
       <AboutSection hasProfilePhoto={hasProfilePhoto} />
+      <StatsSection />
       <ProjectsSection
         resolvedImagesByProject={resolvedImagesByProject}
         resolvedHomeImages={resolvedHomeImages}
