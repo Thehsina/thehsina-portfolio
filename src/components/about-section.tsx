@@ -11,9 +11,9 @@ interface AboutSectionProps {
 }
 
 const ABOUT_PARAGRAPHS = [
-  "I am **Thehsina Ibrahim**, a **Frontend Developer** based in **Dubai, UAE**, with **4 years of experience** building responsive, user-focused web applications. Having worked across teams at **Simplogics Solutions**, **AMR Innovations**, and **Petra Wooden Industries** in **India and the UAE**, I have built reusable UI components, integrated REST APIs, and resolved real-world frontend issues.",
-  "My focus is on crafting clean, maintainable interfaces and smooth user experiences. I specialize in the modern frontend ecosystem—working primarily with **React**, **Next.js**, **TypeScript**, and **Tailwind CSS** alongside **Redux Toolkit** and **Supabase**.",
-  "Beyond team projects, I enjoy building complete products from scratch—including **Minddo** (a daily productivity workspace), **Sellory** (a multi-business SaaS platform), and **Crumb's Dictionary** (an interactive children's picture and phonics dictionary).",
+  "I’m **Thehsina Ibrahim**, a **Frontend Developer** based in **Dubai, UAE**, with **4 years of experience** building responsive, user-focused web applications. I’ve worked with teams at **Simplogics Solutions**, **AMR Innovations**, and **Petra Wooden Industries** in **India and the UAE**, building reusable UI components, integrating REST APIs, and resolving real-world frontend issues.",
+  "I focus on clean, maintainable interfaces and smooth user experiences, working primarily with **React**, **Next.js**, **TypeScript**, and **Tailwind CSS**, alongside **Redux Toolkit** and **Supabase**.",
+  "Beyond team projects, I enjoy building complete products from scratch, including **Minddo**, **Sellory**, and **Crumb’s Dictionary**.",
 ] as const;
 
 const TECH_STACK: ReadonlyArray<{
@@ -48,15 +48,11 @@ export function AboutSection({ hasProfilePhoto = true }: AboutSectionProps) {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Bio Column */}
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                About Me
-              </p>
               <h2
                 id="about-heading"
-                className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
+                className="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl"
               >
-                Building clean, responsive{" "}
-                <span className="block text-accent">web applications.</span>
+                About <span className="text-accent">Me</span>
               </h2>
 
               <ScrollHighlightText paragraphs={ABOUT_PARAGRAPHS} />
