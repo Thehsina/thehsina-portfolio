@@ -43,7 +43,7 @@ export function LandingIntro() {
 
     const startFrame = window.requestAnimationFrame(() => setPhase("showing"));
 
-    const durationMs = 3600;
+    const durationMs = 1400;
     let startTime: number | null = null;
     let rafId = 0;
 
@@ -60,7 +60,7 @@ export function LandingIntro() {
       if (t < 1) {
         rafId = window.requestAnimationFrame(tick);
       } else {
-        dismissTimerRef.current = window.setTimeout(dismiss, 180);
+        dismissTimerRef.current = window.setTimeout(dismiss, 60);
       }
     };
 
@@ -77,7 +77,7 @@ export function LandingIntro() {
 
   useEffect(() => {
     if (phase !== "exiting") return;
-    const timer = window.setTimeout(() => setPhase("done"), 680);
+    const timer = window.setTimeout(() => setPhase("done"), 380);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
@@ -93,7 +93,7 @@ export function LandingIntro() {
       role="status"
       aria-label="Loading portfolio"
       onClick={dismiss}
-      className={`fixed inset-0 z-[var(--z-overlay)] flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-canvas transition-transform duration-[680ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
+      className={`fixed inset-0 z-[var(--z-overlay)] flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-canvas transition-transform duration-[380ms] ease-[cubic-bezier(0.76,0,0.24,1)] ${
         phase === "exiting" ? "-translate-y-full" : "translate-y-0"
       }`}
     >

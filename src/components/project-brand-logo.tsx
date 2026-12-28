@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import type { ProjectSlug } from "@/data/projects";
 
 interface ProjectBrandLogoProps {
@@ -31,21 +34,33 @@ const LOGO_ASSETS: Record<
 };
 
 /**
- * Renders each project's own transparent logo image as the Case Study heading.
+ * Renders each project's own transparent logo image as the Case Study heading,
+ * bypassing image-optimizer proxy blanking and falling back cleanly to text.
  */
 export function ProjectBrandLogo({ slug, title }: ProjectBrandLogoProps) {
   const logo = LOGO_ASSETS[slug];
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className="text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
+        {title}
+      </span>
+    );
+  }
 
   return (
-    <span className="inline-flex items-center [[data-theme=dark]_&]:rounded-xl [[data-theme=dark]_&]:bg-white/95 [[data-theme=dark]_&]:px-3.5 [[data-theme=dark]_&]:py-1.5">
+    <span className="inline-flex shrink-0 items-center [[data-theme=dark]_&]:rounded-xl [[data-theme=dark]_&]:bg-white/95 [[data-theme=dark]_&]:px-3.5 [[data-theme=dark]_&]:py-1.5">
       <Image
         src={logo.src}
         alt={title}
         width={logo.width}
         height={logo.height}
         priority
-        unoptimized={slug === "crumbs-dictionary"}
-        className={`${logo.className} object-contain`}
+        unoptimized
+        onError={() => setFailed(true)}
+        style={{ aspectRatio: `${logo.width} / ${logo.height}` }}
+        className={`${logo.className} shrink-0 object-contain`}
       />
     </span>
   );

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -14,6 +15,11 @@ const NO_STORE_HEADERS = {
 
 interface LocalVisitorStore {
   visitorIds: string[];
+}
+
+interface VisitorResult {
+  count: number;
+  persistent: boolean;
 }
 
 const memoryVisitors = new Set<string>();
@@ -97,7 +103,25 @@ async function persistLocalVisitors(): Promise<void> {
   }
 }
 
-async function getVisitorCount(): Promise<number> {
+/**
+ * Produces a deterministic anonymous visitor hash from request network/UA
+ * metadata so reloads and Incognito sessions from the same browser yield the
+ * exact same visitor count without generating random UUIDs.
+ */
+function deriveDeterministicVisitorKey(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const ip =
+    forwarded?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip")?.trim() ||
+    "localhost";
+  const userAgent = request.headers.get("user-agent")?.trim() || "browser";
+  return createHash("sha256")
+    .update(`thehsina-visitor:${ip}|${userAgent}`)
+    .digest("hex")
+    .slice(0, 32);
+}
+
+async function getVisitorCount(): Promise<VisitorResult> {
   const offset = getBaseOffset();
   const redis = getRedisConfig();
 
@@ -105,7 +129,7 @@ async function getVisitorCount(): Promise<number> {
     try {
       const count = await runRedisCommand(["SCARD", REDIS_KEY]);
       if (count !== null) {
-        return offset + count;
+        return { count: offset + count, persistent: true };
       }
     } catch {
       // Fall back to local store if Redis is unreachable.
@@ -113,10 +137,10 @@ async function getVisitorCount(): Promise<number> {
   }
 
   await hydrateLocalVisitors();
-  return offset + memoryVisitors.size;
+  return { count: offset + memoryVisitors.size, persistent: false };
 }
 
-async function recordVisitor(visitorId: string): Promise<number> {
+async function recordVisitor(visitorId: string): Promise<VisitorResult> {
   const offset = getBaseOffset();
   const redis = getRedisConfig();
 
@@ -125,7 +149,7 @@ async function recordVisitor(visitorId: string): Promise<number> {
       await runRedisCommand(["SADD", REDIS_KEY, visitorId]);
       const count = await runRedisCommand(["SCARD", REDIS_KEY]);
       if (count !== null) {
-        return offset + count;
+        return { count: offset + count, persistent: true };
       }
     } catch {
       // Fall back to local store if Redis is unreachable.
@@ -137,32 +161,18 @@ async function recordVisitor(visitorId: string): Promise<number> {
     memoryVisitors.add(visitorId);
     await persistLocalVisitors();
   }
-  return offset + memoryVisitors.size;
+  return { count: offset + memoryVisitors.size, persistent: false };
 }
 
 export async function GET() {
   await connection();
-  const count = await getVisitorCount();
-  return NextResponse.json({ count }, { headers: NO_STORE_HEADERS });
+  const result = await getVisitorCount();
+  return NextResponse.json(result, { headers: NO_STORE_HEADERS });
 }
 
 export async function POST(request: Request) {
   await connection();
-
-  let visitorId = "";
-  try {
-    const body = (await request.json()) as { visitorId?: unknown };
-    if (typeof body.visitorId === "string") {
-      visitorId = body.visitorId.trim().slice(0, 128);
-    }
-  } catch {
-    visitorId = "";
-  }
-
-  if (!visitorId) {
-    visitorId = crypto.randomUUID();
-  }
-
-  const count = await recordVisitor(visitorId);
-  return NextResponse.json({ count }, { headers: NO_STORE_HEADERS });
+  const visitorId = deriveDeterministicVisitorKey(request);
+  const result = await recordVisitor(visitorId);
+  return NextResponse.json(result, { headers: NO_STORE_HEADERS });
 }

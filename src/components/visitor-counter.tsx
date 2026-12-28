@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const VISITOR_ID_KEY = "thehsina_visitor_id";
 const VISITOR_COUNTED_KEY = "thehsina_visitor_counted";
 const POLL_INTERVAL_MS = 20_000;
 const REQUEST_TIMEOUT_MS = 8_000;
+
+interface VisitorApiResponse {
+  count: number;
+  persistent: boolean;
+}
 
 function getOrdinalSuffix(value: number): string {
   const mod100 = value % 100;
@@ -25,23 +29,9 @@ function getOrdinalSuffix(value: number): string {
   }
 }
 
-function getOrCreateVisitorId(): string {
-  try {
-    const existing = window.localStorage.getItem(VISITOR_ID_KEY);
-    if (existing) return existing;
-
-    const generated =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? crypto.randomUUID()
-        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    window.localStorage.setItem(VISITOR_ID_KEY, generated);
-    return generated;
-  } catch {
-    return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  }
-}
-
-async function fetchVisitorCount(isFirstVisit: boolean): Promise<number | null> {
+async function fetchVisitorCount(
+  isFirstVisit: boolean,
+): Promise<VisitorApiResponse | null> {
   const controller = new AbortController();
   const timeout = window.setTimeout(
     () => controller.abort(),
@@ -51,21 +41,24 @@ async function fetchVisitorCount(isFirstVisit: boolean): Promise<number | null> 
   try {
     const response = await fetch("/api/visitor", {
       method: isFirstVisit ? "POST" : "GET",
-      headers: isFirstVisit
-        ? { "Content-Type": "application/json" }
-        : undefined,
-      body: isFirstVisit
-        ? JSON.stringify({ visitorId: getOrCreateVisitorId() })
-        : undefined,
       cache: "no-store",
       signal: controller.signal,
     });
 
     if (!response.ok) return null;
-    const data = (await response.json()) as { count?: unknown };
-    return typeof data.count === "number" && Number.isFinite(data.count)
-      ? Math.max(1, Math.floor(data.count))
-      : null;
+    const data = (await response.json()) as {
+      count?: unknown;
+      persistent?: unknown;
+    };
+
+    if (typeof data.count !== "number" || !Number.isFinite(data.count)) {
+      return null;
+    }
+
+    return {
+      count: Math.max(1, Math.floor(data.count)),
+      persistent: data.persistent === true,
+    };
   } catch {
     return null;
   } finally {
@@ -75,6 +68,7 @@ async function fetchVisitorCount(isFirstVisit: boolean): Promise<number | null> 
 
 export function VisitorCounter() {
   const [targetCount, setTargetCount] = useState<number | null>(null);
+  const [isPersistent, setIsPersistent] = useState<boolean>(true);
   const [displayCount, setDisplayCount] = useState<number>(0);
   const [failed, setFailed] = useState(false);
   const previousCountRef = useRef<number>(0);
@@ -91,10 +85,10 @@ export function VisitorCounter() {
         alreadyCounted = false;
       }
 
-      const count = await fetchVisitorCount(!alreadyCounted);
+      const result = await fetchVisitorCount(!alreadyCounted);
       if (cancelled) return;
 
-      if (count === null) {
+      if (result === null) {
         setFailed(true);
         return;
       }
@@ -108,17 +102,19 @@ export function VisitorCounter() {
       }
 
       setFailed(false);
-      setTargetCount(count);
+      setIsPersistent(result.persistent);
+      setTargetCount(result.count);
     };
 
     void loadInitial();
 
     const refreshIfVisible = async () => {
       if (document.visibilityState !== "visible") return;
-      const count = await fetchVisitorCount(false);
-      if (!cancelled && count !== null) {
+      const result = await fetchVisitorCount(false);
+      if (!cancelled && result !== null) {
         setFailed(false);
-        setTargetCount(count);
+        setIsPersistent(result.persistent);
+        setTargetCount(result.count);
       }
     };
 
@@ -189,6 +185,11 @@ export function VisitorCounter() {
   return (
     <div
       aria-live="polite"
+      title={
+        isPersistent
+          ? "Persistent unique visitor count"
+          : "Local preview counter (uses Upstash Redis in production)"
+      }
       className="inline-flex items-center gap-2 text-xs text-ink-secondary sm:text-sm"
     >
       <span
@@ -218,7 +219,10 @@ export function VisitorCounter() {
         </span>
       )}
 
-      <span> visitor</span>
+      <span>
+        {" "}
+        visitor{!isPersistent && shownNumber !== null ? " (local)" : ""}
+      </span>
     </div>
   );
 }
